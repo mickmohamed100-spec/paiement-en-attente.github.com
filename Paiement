@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>PCS • Paiement sécurisé</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+    }
+    .progress-container {
+      width: 90%;
+      max-width: 500px;
+      background-color: #1e293b;
+      border-radius: 10px;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .progress-bar {
+      height: 35px;
+      width: 0%;
+      background: linear-gradient(to right, #38bdf8, #0ea5e9);
+      color: white;
+      line-height: 35px;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 10px;
+      transition: width 0.1s ease-in-out;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #ef4444;
+      display: none;
+    }
+    .brand {
+      margin-top: 50px;
+      font-size: 14px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <h1>PCS • Paiement en cours</h1>
+  <div class="subtitle">Veuillez patienter pendant le traitement sécurisé de votre transaction...</div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="bar">0%</div>
+  </div>
+
+  <div id="message">❌ Échec du paiement : veuillez réessayer ou contacter le support VIP</div>
+
+  <div class="brand">Mickaël Mohamed PCS • Pronostiqueur certifié</div>
+
+  <!-- Son d'erreur -->
+  <audio id="errorSound">
+    <source src="https://www.soundjay.com/button/sounds/beep-10.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let progress = 0;
+    const bar = document.getElementById("bar");
+    const message = document.getElementById("message");
+    const sound = document.getElementById("errorSound");
+
+    const interval = setInterval(() => {
+      if (progress < 78) {
+        progress++;
+        bar.style.width = progress + "%";
+        bar.textContent = progress + "%";
+      } else {
+        clearInterval(interval);
+        message.style.display = "block";
+        sound.play();
+        if (navigator.vibrate) {
+          navigator.vibrate([300, 150, 300]);
+        }
+      }
+    }, 100);
+  </script>
+</body>
+</html>
